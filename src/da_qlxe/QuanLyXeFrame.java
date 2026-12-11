@@ -122,8 +122,6 @@ public class QuanLyXeFrame extends javax.swing.JFrame {
         pStatLeft = new javax.swing.JPanel();
         lblThongKeXe = new javax.swing.JLabel();
         lblThongKeTien = new javax.swing.JLabel();
-        pStatRight = new javax.swing.JPanel();
-        lblTrangThaiDB = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("HỆ THỐNG QUẢN LÝ BÃI GỬI XE - THÊM SỬA XÓA & TÌM KIẾM");
@@ -348,14 +346,6 @@ public class QuanLyXeFrame extends javax.swing.JFrame {
 
         pDuoi.add(pStatLeft, java.awt.BorderLayout.WEST);
 
-        pStatRight.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 5));
-
-        lblTrangThaiDB.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblTrangThaiDB.setText("Đang kiểm tra kết nối...");
-        pStatRight.add(lblTrangThaiDB);
-
-        pDuoi.add(pStatRight, java.awt.BorderLayout.EAST);
-
         pPhai.add(pDuoi, java.awt.BorderLayout.SOUTH);
 
         getContentPane().add(pPhai, java.awt.BorderLayout.CENTER);
@@ -417,9 +407,6 @@ public class QuanLyXeFrame extends javax.swing.JFrame {
         try {
             Connection conn = KetNoiDB.getKetNoi();
             if (conn != null) {
-                lblTrangThaiDB.setText("ĐÃ KẾT NỐI SQL SERVER");
-                lblTrangThaiDB.setForeground(new Color(46, 125, 50));
-
                 String sql = "SELECT * FROM TheXe ORDER BY MaThe";
                 PreparedStatement ps = conn.prepareStatement(sql);
                 ResultSet rs = ps.executeQuery();
@@ -430,9 +417,6 @@ public class QuanLyXeFrame extends javax.swing.JFrame {
                 rs.close();
                 ps.close();
                 conn.close();
-            } else {
-                lblTrangThaiDB.setText("CHƯA KẾT NỐI SQL");
-                lblTrangThaiDB.setForeground(Color.RED);
             }
         } catch (Exception ignored) {}
 
@@ -479,8 +463,6 @@ public class QuanLyXeFrame extends javax.swing.JFrame {
             Connection conn = KetNoiDB.getKetNoi();
             if (conn != null) {
                 ketNoiSQL = true;
-                lblTrangThaiDB.setText("ĐÃ KẾT NỐI SQL SERVER");
-                lblTrangThaiDB.setForeground(new Color(46, 125, 50));
 
                 String sql = "SELECT g.*, l.TenLoaiXe FROM LuotGuiXe g LEFT JOIN LoaiXe l ON g.MaLoaiXe = l.MaLoaiXe ";
                 if (!tuKhoa.isEmpty()) {
@@ -524,9 +506,6 @@ public class QuanLyXeFrame extends javax.swing.JFrame {
         }
 
         if (!ketNoiSQL) {
-            lblTrangThaiDB.setText("CHƯA KẾT NỐI SQL");
-            lblTrangThaiDB.setForeground(Color.RED);
-
             for (int i = mockLuotGui.size() - 1; i >= 0; i--) {
                 LuotGuiXe g = mockLuotGui.get(i);
                 if (!tuKhoa.isEmpty() && !g.getBienSo().toLowerCase().contains(tuKhoa.toLowerCase()) && !g.getMaThe().toLowerCase().contains(tuKhoa.toLowerCase())) {
@@ -799,13 +778,11 @@ public class QuanLyXeFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblThongKeTien;
     private javax.swing.JLabel lblThongKeXe;
     private javax.swing.JLabel lblTieuDe;
-    private javax.swing.JLabel lblTrangThaiDB;
     private javax.swing.JPanel pDuoi;
     private javax.swing.JPanel pHeader;
     private javax.swing.JPanel pNhomNut;
     private javax.swing.JPanel pPhai;
     private javax.swing.JPanel pStatLeft;
-    private javax.swing.JPanel pStatRight;
     private javax.swing.JPanel pTrai;
     private javax.swing.JPanel pUser;
     private javax.swing.JTable tblLuotGui;
